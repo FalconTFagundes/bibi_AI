@@ -178,92 +178,40 @@
         .bibi-container {
             position: relative;
             width: 300px;
-            height: 500px;
+            height: 450px;
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
             opacity: 0;
-            transform: translateX(-50px);
             animation: bibiSlideIn 1s ease-out 0.5s forwards;
         }
 
         .bibi-avatar {
-            width: 280px;
+            width: 350px;
             height: 450px;
             border-radius: 30px;
             background: var(--gradient-primary);
             padding: 6px;
-            box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 40px rgba(93, 144, 226, 0.5);
             position: relative;
             overflow: hidden;
             transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             animation: bibiGlow 4s ease-in-out infinite;
         }
 
-        .bibi-avatar:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 60px rgba(59, 130, 246, 0.7), 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .bibi-avatar::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: conic-gradient(from 0deg,
-                    transparent 0deg,
-                    rgba(59, 130, 246, 0.8) 90deg,
-                    rgba(96, 165, 250, 0.8) 180deg,
-                    rgba(30, 58, 138, 0.8) 270deg,
-                    transparent 360deg);
-            border-radius: 30px;
-            animation: bibiRotateGlow 6s linear infinite;
-            z-index: -1;
-        }
-
+        
         .bibi-avatar img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
             object-position: center;
-            border-radius: 24px;
-            position: relative;
-            z-index: 2;
-            background: rgba(30, 58, 138, 0.1);
+            border-radius: 24px;   
+            margin-top: 2%;
         }
 
-        /* Placeholder para quando não tiver a imagem */
-        .bibi-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(145deg, #1e3a8a, #3b82f6);
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            position: relative;
-            z-index: 2;
-        }
+      
 
-        .bibi-placeholder i {
-            font-size: 80px;
-            color: white;
-            margin-bottom: 20px;
-        }
-
-        .bibi-placeholder .placeholder-text {
-            color: white;
-            font-size: 18px;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        /* Bolha de fala da BIBI - MOVIDA PARA FORA */
         .bibi-speech-bubble {
             position: absolute;
             top: 20px;
@@ -783,7 +731,7 @@
                 Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋
             </div>
 
-            <div class="bibi-name">BIBI e <?php echo $func; ?></div>
+            <div class="bibi-name">BIBI</div>
         </div>
 
         <!-- Card de Login -->
