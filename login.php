@@ -59,9 +59,12 @@
         }
 
         @keyframes backgroundPulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 opacity: 0.7;
             }
+
             50% {
                 opacity: 1;
             }
@@ -117,6 +120,7 @@
             0% {
                 transform: translateY(100vh) rotate(0deg);
             }
+
             100% {
                 transform: translateY(-100px) rotate(360deg);
             }
@@ -193,7 +197,7 @@
         }
 
         .bibi-avatar:hover {
-            transform: scale(1.05) translateY(-10px);
+            transform: scale(1.02);
             box-shadow: 0 0 60px rgba(59, 130, 246, 0.7), 0 20px 40px rgba(0, 0, 0, 0.3);
         }
 
@@ -204,14 +208,12 @@
             left: -2px;
             right: -2px;
             bottom: -2px;
-            background: conic-gradient(
-                from 0deg,
-                transparent 0deg,
-                rgba(59, 130, 246, 0.8) 90deg,
-                rgba(96, 165, 250, 0.8) 180deg,
-                rgba(30, 58, 138, 0.8) 270deg,
-                transparent 360deg
-            );
+            background: conic-gradient(from 0deg,
+                    transparent 0deg,
+                    rgba(59, 130, 246, 0.8) 90deg,
+                    rgba(96, 165, 250, 0.8) 180deg,
+                    rgba(30, 58, 138, 0.8) 270deg,
+                    transparent 360deg);
             border-radius: 30px;
             animation: bibiRotateGlow 6s linear infinite;
             z-index: -1;
@@ -220,10 +222,12 @@
         .bibi-avatar img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
             border-radius: 24px;
             position: relative;
             z-index: 2;
+            background: rgba(30, 58, 138, 0.1);
         }
 
         /* Placeholder para quando não tiver a imagem */
@@ -253,21 +257,21 @@
             text-align: center;
         }
 
-        /* Bolha de fala da BIBI */
+        /* Bolha de fala da BIBI - MOVIDA PARA FORA */
         .bibi-speech-bubble {
             position: absolute;
-            top: 50px;
-            right: -20px;
+            top: 20px;
+            left: -250px;
             background: rgba(59, 130, 246, 0.95);
             color: white;
             padding: 16px 20px;
-            border-radius: 20px 20px 4px 20px;
+            border-radius: 20px 20px 20px 4px;
             font-size: 15px;
             font-weight: 500;
             max-width: 220px;
             box-shadow: var(--shadow-lg);
             opacity: 0;
-            transform: translateX(20px) scale(0.8);
+            transform: translateX(-20px) scale(0.8);
             animation: speechBubbleShow 0.8s ease-out 1.5s forwards;
             backdrop-filter: blur(10px);
             z-index: 10;
@@ -276,13 +280,13 @@
         .bibi-speech-bubble::after {
             content: '';
             position: absolute;
-            bottom: -10px;
-            left: 30px;
+            top: 20px;
+            right: -10px;
             width: 0;
             height: 0;
-            border-left: 10px solid transparent;
-            border-right: 10px solid transparent;
-            border-top: 10px solid rgba(59, 130, 246, 0.95);
+            border-left: 10px solid rgba(59, 130, 246, 0.95);
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
         }
 
         /* Nome da BIBI */
@@ -308,10 +312,12 @@
                 opacity: 0;
                 transform: translateX(-80px) scale(0.8);
             }
+
             50% {
                 opacity: 0.7;
                 transform: translateX(10px) scale(1.05);
             }
+
             100% {
                 opacity: 1;
                 transform: translateX(0) scale(1);
@@ -319,27 +325,37 @@
         }
 
         @keyframes bibiGlow {
-            0%, 100% {
+
+            0%,
+            100% {
                 box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
             }
+
             50% {
                 box-shadow: 0 0 60px rgba(59, 130, 246, 0.8), 0 0 100px rgba(96, 165, 250, 0.4);
             }
         }
 
         @keyframes bibiRotateGlow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         @keyframes speechBubbleShow {
             0% {
                 opacity: 0;
-                transform: translateX(20px) scale(0.8);
+                transform: translateX(-20px) scale(0.8);
             }
+
             50% {
-                transform: translateX(-10px) scale(1.05);
+                transform: translateX(10px) scale(1.05);
             }
+
             100% {
                 opacity: 1;
                 transform: translateX(0) scale(1);
@@ -351,6 +367,7 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             100% {
                 opacity: 1;
                 transform: translateY(0);
@@ -358,15 +375,25 @@
         }
 
         /* Interação com os inputs - efeito na BIBI */
-        .form-input:focus ~ * .bibi-avatar,
-        .form-input:focus + * + * + * .bibi-avatar {
+        .form-input:focus~* .bibi-avatar,
+        .form-input:focus+*+*+* .bibi-avatar {
             animation: bibiExcited 1s ease-in-out !important;
         }
 
         @keyframes bibiExcited {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            25% { transform: scale(1.05) rotate(2deg); }
-            75% { transform: scale(1.05) rotate(-2deg); }
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            25% {
+                transform: scale(1.03) rotate(1deg);
+            }
+
+            75% {
+                transform: scale(1.03) rotate(-1deg);
+            }
         }
 
         @keyframes cardSlideUp {
@@ -374,6 +401,7 @@
                 opacity: 0;
                 transform: translateY(50px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -411,9 +439,12 @@
         }
 
         @keyframes logoShimmer {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: translateX(-100%);
             }
+
             50% {
                 transform: translateX(100%);
             }
@@ -500,7 +531,7 @@
             transition: all 0.3s ease;
         }
 
-        .form-input:focus + .input-icon {
+        .form-input:focus+.input-icon {
             color: var(--secondary-blue);
         }
 
@@ -580,8 +611,13 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         /* Responsividade */
@@ -605,8 +641,8 @@
             }
 
             .bibi-speech-bubble {
-                top: 20px;
-                right: -10px;
+                top: 10px;
+                left: -200px;
                 font-size: 14px;
                 max-width: 180px;
             }
@@ -654,6 +690,7 @@
                 max-width: 140px;
                 padding: 12px 16px;
                 top: 10px;
+                left: -150px;
             }
 
             .bibi-name {
@@ -700,6 +737,7 @@
                 font-size: 11px;
                 max-width: 120px;
                 padding: 10px 14px;
+                left: -130px;
             }
         }
     </style>
@@ -714,23 +752,16 @@
     </div>
 
     <div class="main-container">
-        <!-- BIBI - Assistente Virtual - FORA DO CARD -->
+
         <div class="bibi-container">
             <div class="bibi-avatar">
-                <!-- Se você tiver a imagem, descomente a linha abaixo e comente o placeholder -->
-                <!-- <img src="assets/bibi.png" alt="BIBI - Assistente Virtual"> -->
-                
-                <!-- Placeholder enquanto não tiver a imagem -->
-                <div class="bibi-placeholder">
-                    <i class="fas fa-robot"></i>
-                    <div class="placeholder-text">BIBI<br>Assistente Virtual</div>
-                </div>
+                <img src="assets/bibi.png" alt="BIBI - Assistente Virtual">
             </div>
-            
+
             <div class="bibi-speech-bubble">
                 Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋
             </div>
-            
+
             <div class="bibi-name">BIBI</div>
         </div>
 
@@ -739,8 +770,8 @@
             <div class="login-card">
                 <div class="logo-section">
                     <div class="logo-container">
-                        <!-- <img src="./assets/Logo-BigCard.png" alt="BigCard Logo"> -->
-                        <i class="fas fa-credit-card"></i>
+                        <img src="./assets/Logo-BigCard.png" alt="BigCard Logo">
+
                     </div>
                     <h1 class="welcome-text">Bem-vindo!</h1>
                     <p class="subtitle-text">Entre na sua conta BigCard para acessar sua assistente IA</p>
@@ -759,7 +790,7 @@
                         <label class="form-label">Senha</label>
                         <div class="input-container">
                             <input type="password" class="form-input" id="passwordInput" placeholder="Digite sua senha"
-                               maxlength="6" required>
+                                maxlength="6" required>
                             <i class="fas fa-lock input-icon"></i>
                             <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
                         </div>
@@ -813,7 +844,7 @@
             setTimeout(() => {
                 speechBubble.textContent = 'Login realizado! Bem-vindo ao BigCard! 🎉';
                 bibiContainer.style.animation = 'bibiExcited 2s ease-in-out';
-                
+
                 // Aqui você adicionaria a lógica real de autenticação
                 alert('Login realizado com sucesso!');
 
@@ -841,7 +872,7 @@
         inputs.forEach((input, index) => {
             input.addEventListener('focus', () => {
                 input.parentElement.style.transform = 'scale(1.02)';
-                
+
                 // BIBI reage ao focus nos inputs
                 if (index === 0) {
                     speechBubble.textContent = 'Digite seu código de usuário 📝';
@@ -855,7 +886,7 @@
 
             input.addEventListener('blur', () => {
                 input.parentElement.style.transform = 'scale(1)';
-                
+
                 // BIBI volta ao texto original após um tempo
                 setTimeout(() => {
                     speechBubble.textContent = originalText;
@@ -884,44 +915,21 @@
         // Executar animações quando a página carregar
         window.addEventListener('load', animateElements);
 
-        // Interação especial - clique na BIBI
-        bibiContainer.addEventListener('click', () => {
-            const messages = [
-                'Precisa de ajuda? Estou aqui! 😊',
-                'Que bom te ver por aqui! 🌟', 
-                'Vamos fazer login juntos! 💪',
-                'Seu acesso está quase pronto! ⚡',
-                'BigCard + BIBI = Dupla perfeita! 🚀',
-                'Estou aqui para te ajudar sempre! 💙',
-                'Pronta para uma nova aventura? 🎯'
-            ];
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            speechBubble.textContent = randomMessage;
-            
-            // Animação especial quando clicada
-            bibiContainer.style.animation = 'bibiExcited 2s ease-in-out';
-            
-            setTimeout(() => {
-                speechBubble.textContent = originalText;
-                bibiContainer.style.animation = 'bibiGlow 4s ease-in-out infinite';
-            }, 3000);
-        });
-
         // Efeito parallax suave na BIBI conforme o mouse se move
         document.addEventListener('mousemove', (e) => {
             const mouseX = e.clientX / window.innerWidth;
             const mouseY = e.clientY / window.innerHeight;
-            
-            const moveX = (mouseX - 0.5) * 20;
-            const moveY = (mouseY - 0.5) * 15;
-            
+
+            const moveX = (mouseX - 0.5) * 15;
+            const moveY = (mouseY - 0.5) * 10;
+
             bibiContainer.style.transform = `translateX(${moveX}px) translateY(${moveY}px)`;
         });
 
         // Efeito de brilho quando passa o mouse sobre a BIBI
         bibiContainer.addEventListener('mouseenter', () => {
-            speechBubble.textContent = 'Oi! Clique em mim! 😄';
-            bibiContainer.style.filter = 'brightness(1.2)';
+            speechBubble.textContent = 'Olá! Como posso ajudar? 😊';
+            bibiContainer.style.filter = 'brightness(1.1)';
         });
 
         bibiContainer.addEventListener('mouseleave', () => {
@@ -930,11 +938,3 @@
             }, 1000);
             bibiContainer.style.filter = 'brightness(1)';
         });
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVlz7YYwJrWVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-</body>
-
-</html>
