@@ -59,12 +59,9 @@
         }
 
         @keyframes backgroundPulse {
-
-            0%,
-            100% {
+            0%, 100% {
                 opacity: 0.7;
             }
-
             50% {
                 opacity: 1;
             }
@@ -120,18 +117,28 @@
             0% {
                 transform: translateY(100vh) rotate(0deg);
             }
-
             100% {
                 transform: translateY(-100px) rotate(360deg);
             }
         }
 
-        .login-container {
+        /* Container principal que vai alinhar BIBI e o card */
+        .main-container {
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 450px;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
             padding: 24px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            flex-shrink: 0;
         }
 
         .login-card {
@@ -157,12 +164,216 @@
             border-radius: 32px 32px 0 0;
         }
 
+        /* BIBI - Assistente Virtual - FORA DO CARD */
+        .bibi-container {
+            position: relative;
+            width: 300px;
+            height: 500px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: bibiSlideIn 1s ease-out 0.5s forwards;
+        }
+
+        .bibi-avatar {
+            width: 280px;
+            height: 450px;
+            border-radius: 30px;
+            background: var(--gradient-primary);
+            padding: 6px;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: bibiGlow 4s ease-in-out infinite;
+        }
+
+        .bibi-avatar:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.7), 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .bibi-avatar::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(59, 130, 246, 0.8) 90deg,
+                rgba(96, 165, 250, 0.8) 180deg,
+                rgba(30, 58, 138, 0.8) 270deg,
+                transparent 360deg
+            );
+            border-radius: 30px;
+            animation: bibiRotateGlow 6s linear infinite;
+            z-index: -1;
+        }
+
+        .bibi-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Placeholder para quando não tiver a imagem */
+        .bibi-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #1e3a8a, #3b82f6);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+        }
+
+        .bibi-placeholder i {
+            font-size: 80px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .bibi-placeholder .placeholder-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Bolha de fala da BIBI */
+        .bibi-speech-bubble {
+            position: absolute;
+            top: 50px;
+            right: -20px;
+            background: rgba(59, 130, 246, 0.95);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 20px 20px 4px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            max-width: 220px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateX(20px) scale(0.8);
+            animation: speechBubbleShow 0.8s ease-out 1.5s forwards;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .bibi-speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid rgba(59, 130, 246, 0.95);
+        }
+
+        /* Nome da BIBI */
+        .bibi-name {
+            background: rgba(30, 58, 138, 0.9);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+            margin-top: 20px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            animation: bibiNameShow 0.6s ease-out 2s forwards;
+        }
+
+        /* Animações da BIBI */
+        @keyframes bibiSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-80px) scale(0.8);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateX(10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes bibiGlow {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(59, 130, 246, 0.8), 0 0 100px rgba(96, 165, 250, 0.4);
+            }
+        }
+
+        @keyframes bibiRotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes speechBubbleShow {
+            0% {
+                opacity: 0;
+                transform: translateX(20px) scale(0.8);
+            }
+            50% {
+                transform: translateX(-10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes bibiNameShow {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Interação com os inputs - efeito na BIBI */
+        .form-input:focus ~ * .bibi-avatar,
+        .form-input:focus + * + * + * .bibi-avatar {
+            animation: bibiExcited 1s ease-in-out !important;
+        }
+
+        @keyframes bibiExcited {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.05) rotate(2deg); }
+            75% { transform: scale(1.05) rotate(-2deg); }
+        }
+
         @keyframes cardSlideUp {
             from {
                 opacity: 0;
                 transform: translateY(50px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -200,12 +411,9 @@
         }
 
         @keyframes logoShimmer {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: translateX(-100%);
             }
-
             50% {
                 transform: translateX(100%);
             }
@@ -241,6 +449,7 @@
 
         .form-group {
             margin-bottom: 24px;
+            position: relative;
         }
 
         .form-label {
@@ -291,7 +500,7 @@
             transition: all 0.3s ease;
         }
 
-        .form-input:focus+.input-icon {
+        .form-input:focus + .input-icon {
             color: var(--secondary-blue);
         }
 
@@ -309,46 +518,6 @@
 
         .password-toggle:hover {
             color: var(--secondary-blue);
-        }
-
-        .remember-forgot {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 32px;
-        }
-
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .checkbox-input {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary-blue);
-            cursor: pointer;
-        }
-
-        .checkbox-label {
-            color: var(--text-secondary);
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .forgot-link {
-            color: var(--accent-blue);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .forgot-link:hover {
-            color: var(--secondary-blue);
-            text-decoration: underline;
         }
 
         .login-button {
@@ -399,80 +568,6 @@
             transform: none;
         }
 
-        .divider {
-            text-align: center;
-            margin: 32px 0;
-            position: relative;
-        }
-
-        .divider::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: var(--border-color);
-        }
-
-        .divider span {
-            background: var(--card-bg);
-            padding: 0 20px;
-            color: var(--text-secondary);
-            font-size: 14px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .social-buttons {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-
-        .social-button {
-            flex: 1;
-            padding: 14px;
-            background: rgba(30, 58, 138, 0.1);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .social-button:hover {
-            border-color: var(--secondary-blue);
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--text-primary);
-            transform: translateY(-2px);
-        }
-
-        .signup-link {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 14px;
-        }
-
-        .signup-link a {
-            color: var(--accent-blue);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .signup-link a:hover {
-            color: var(--secondary-blue);
-            text-decoration: underline;
-        }
-
         .loading-spinner {
             display: none;
             width: 20px;
@@ -485,23 +580,86 @@
         }
 
         @keyframes spin {
-            0% {
-                transform: rotate(0deg);
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column-reverse;
+                gap: 40px;
+                max-width: 500px;
             }
 
-            100% {
-                transform: rotate(360deg);
+            .bibi-container {
+                width: 200px;
+                height: 300px;
+                align-self: flex-end;
+                transform: translateX(0);
+            }
+
+            .bibi-avatar {
+                width: 180px;
+                height: 280px;
+            }
+
+            .bibi-speech-bubble {
+                top: 20px;
+                right: -10px;
+                font-size: 14px;
+                max-width: 180px;
             }
         }
 
         @media (max-width: 768px) {
-            .login-container {
+            .main-container {
                 padding: 16px;
             }
 
             .login-card {
                 padding: 32px 24px;
                 border-radius: 24px;
+            }
+
+            .bibi-container {
+                width: 160px;
+                height: 240px;
+            }
+
+            .bibi-avatar {
+                width: 140px;
+                height: 220px;
+                border-radius: 20px;
+            }
+
+            .bibi-avatar::before {
+                border-radius: 20px;
+            }
+
+            .bibi-placeholder {
+                border-radius: 16px;
+            }
+
+            .bibi-placeholder i {
+                font-size: 50px;
+            }
+
+            .bibi-placeholder .placeholder-text {
+                font-size: 14px;
+            }
+
+            .bibi-speech-bubble {
+                font-size: 12px;
+                max-width: 140px;
+                padding: 12px 16px;
+                top: 10px;
+            }
+
+            .bibi-name {
+                font-size: 12px;
+                padding: 8px 16px;
+                margin-top: 15px;
             }
 
             .logo-container {
@@ -526,6 +684,24 @@
                 font-size: 15px;
             }
         }
+
+        @media (max-width: 480px) {
+            .bibi-container {
+                width: 120px;
+                height: 180px;
+            }
+
+            .bibi-avatar {
+                width: 100px;
+                height: 160px;
+            }
+
+            .bibi-speech-bubble {
+                font-size: 11px;
+                max-width: 120px;
+                padding: 10px 14px;
+            }
+        }
     </style>
 </head>
 
@@ -537,122 +713,228 @@
         <div class="shape"></div>
     </div>
 
-    <div class="login-container">
-        <div class="login-card">
-            <div class="logo-section">
-                <div class="logo-container">
-                    <img src="./assets/Logo-BigCard.png" alt="BigCard Logo">
+    <div class="main-container">
+        <!-- BIBI - Assistente Virtual - FORA DO CARD -->
+        <div class="bibi-container">
+            <div class="bibi-avatar">
+                <!-- Se você tiver a imagem, descomente a linha abaixo e comente o placeholder -->
+                <!-- <img src="assets/bibi.png" alt="BIBI - Assistente Virtual"> -->
+                
+                <!-- Placeholder enquanto não tiver a imagem -->
+                <div class="bibi-placeholder">
+                    <i class="fas fa-robot"></i>
+                    <div class="placeholder-text">BIBI<br>Assistente Virtual</div>
                 </div>
-                <h1 class="welcome-text">Bem-vindo!</h1>
-                <p class="subtitle-text">Entre na sua conta BigCard para acessar sua assistente IA</p>
             </div>
-
-            <form id="loginForm">
-                <div class="form-group">
-                    <label class="form-label">Código</label>
-                    <div class="input-container">
-                        <input type="text" class="form-input" placeholder="Digite seu código" required>
-                        <i class="fas fa-user input-icon"></i>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Senha</label>
-                    <div class="input-container">
-                        <input type="password" class="form-input" id="passwordInput" placeholder="Digite sua senha"
-                           maxlength="6" required>
-                        <i class="fas fa-lock input-icon"></i>
-                        <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
-                    </div>
-                </div>
-
-                <button type="submit" class="login-button" id="loginButton">
-                    <span class="loading-spinner" id="loadingSpinner"></span>
-                    <span id="buttonText">Entrar</span>
-                </button>
-            </form>
+            
+            <div class="bibi-speech-bubble">
+                Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋
+            </div>
+            
+            <div class="bibi-name">BIBI</div>
         </div>
 
-        <script>
-            // Toggle de visibilidade da senha
-            const passwordInput = document.getElementById('passwordInput');
-            const passwordToggle = document.getElementById('passwordToggle');
+        <!-- Card de Login -->
+        <div class="login-container">
+            <div class="login-card">
+                <div class="logo-section">
+                    <div class="logo-container">
+                        <!-- <img src="./assets/Logo-BigCard.png" alt="BigCard Logo"> -->
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h1 class="welcome-text">Bem-vindo!</h1>
+                    <p class="subtitle-text">Entre na sua conta BigCard para acessar sua assistente IA</p>
+                </div>
 
-            passwordToggle.addEventListener('click', () => {
-                if (passwordInput.type === 'password') {
-                    passwordInput.type = 'text';
-                    passwordToggle.className = 'fas fa-eye-slash password-toggle';
-                } else {
-                    passwordInput.type = 'password';
-                    passwordToggle.className = 'fas fa-eye password-toggle';
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Código</label>
+                        <div class="input-container">
+                            <input type="text" class="form-input" placeholder="Digite seu código" required>
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Senha</label>
+                        <div class="input-container">
+                            <input type="password" class="form-input" id="passwordInput" placeholder="Digite sua senha"
+                               maxlength="6" required>
+                            <i class="fas fa-lock input-icon"></i>
+                            <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-button" id="loginButton">
+                        <span class="loading-spinner" id="loadingSpinner"></span>
+                        <span id="buttonText">Entrar</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle de visibilidade da senha
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordToggle = document.getElementById('passwordToggle');
+
+        passwordToggle.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.className = 'fas fa-eye-slash password-toggle';
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.className = 'fas fa-eye password-toggle';
+            }
+        });
+
+        // Submissão do formulário
+        const loginForm = document.getElementById('loginForm');
+        const loginButton = document.getElementById('loginButton');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const buttonText = document.getElementById('buttonText');
+        const bibiContainer = document.querySelector('.bibi-container');
+        const speechBubble = document.querySelector('.bibi-speech-bubble');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Animar a BIBI durante o login
+            speechBubble.textContent = 'Verificando suas credenciais... 🔍';
+            bibiContainer.style.transform = 'scale(1.05)';
+
+            // Simular processo de login
+            loginButton.disabled = true;
+            loadingSpinner.style.display = 'block';
+            buttonText.textContent = 'Entrando...';
+
+            // Simular delay de autenticação
+            setTimeout(() => {
+                speechBubble.textContent = 'Login realizado! Bem-vindo ao BigCard! 🎉';
+                bibiContainer.style.animation = 'bibiExcited 2s ease-in-out';
+                
+                // Aqui você adicionaria a lógica real de autenticação
+                alert('Login realizado com sucesso!');
+
+                // Reset do botão
+                loginButton.disabled = false;
+                loadingSpinner.style.display = 'none';
+                buttonText.textContent = 'Entrar';
+
+                // Reset da BIBI
+                setTimeout(() => {
+                    speechBubble.textContent = 'Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋';
+                    bibiContainer.style.animation = 'bibiGlow 4s ease-in-out infinite';
+                    bibiContainer.style.transform = 'scale(1)';
+                }, 3000);
+
+                // Redirecionamento para a página principal
+                // window.location.href = 'chat.html';
+            }, 2000);
+        });
+
+        // Efeitos visuais nos inputs
+        const inputs = document.querySelectorAll('.form-input');
+        const originalText = 'Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋';
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('focus', () => {
+                input.parentElement.style.transform = 'scale(1.02)';
+                
+                // BIBI reage ao focus nos inputs
+                if (index === 0) {
+                    speechBubble.textContent = 'Digite seu código de usuário 📝';
+                } else if (index === 1) {
+                    speechBubble.textContent = 'Agora sua senha secreta 🔐';
                 }
+
+                // Anima a BIBI quando input recebe foco
+                bibiContainer.style.animation = 'bibiExcited 1s ease-in-out';
             });
 
-            // Submissão do formulário
-            const loginForm = document.getElementById('loginForm');
-            const loginButton = document.getElementById('loginButton');
-            const loadingSpinner = document.getElementById('loadingSpinner');
-            const buttonText = document.getElementById('buttonText');
-
-            loginForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-
-                // Simular processo de login
-                loginButton.disabled = true;
-                loadingSpinner.style.display = 'block';
-                buttonText.textContent = 'Entrando...';
-
-                // Simular delay de autenticação
+            input.addEventListener('blur', () => {
+                input.parentElement.style.transform = 'scale(1)';
+                
+                // BIBI volta ao texto original após um tempo
                 setTimeout(() => {
-                    // Aqui você adicionaria a lógica real de autenticação
-                    alert('Login realizado com sucesso!');
-
-                    // Reset do botão
-                    loginButton.disabled = false;
-                    loadingSpinner.style.display = 'none';
-                    buttonText.textContent = 'Entrar';
-
-                    // Redirecionamento para a página principal
-                    // window.location.href = 'chat.html';
+                    speechBubble.textContent = originalText;
+                    bibiContainer.style.animation = 'bibiGlow 4s ease-in-out infinite';
                 }, 2000);
             });
+        });
 
-            // Efeitos visuais nos inputs
-            const inputs = document.querySelectorAll('.form-input');
-            inputs.forEach(input => {
-                input.addEventListener('focus', () => {
-                    input.parentElement.style.transform = 'scale(1.02)';
-                });
+        // Animação de entrada dos elementos
+        const animateElements = () => {
+            const card = document.querySelector('.login-card');
+            const elements = card.querySelectorAll('.form-group, .login-button');
 
-                input.addEventListener('blur', () => {
-                    input.parentElement.style.transform = 'scale(1)';
-                });
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    element.style.transition = 'all 0.6s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 100 + 500);
             });
+        };
 
-            // Animação de entrada dos elementos
-            const animateElements = () => {
-                const card = document.querySelector('.login-card');
-                const elements = card.querySelectorAll('.form-group, .login-button');
+        // Executar animações quando a página carregar
+        window.addEventListener('load', animateElements);
 
-                elements.forEach((element, index) => {
-                    element.style.opacity = '0';
-                    element.style.transform = 'translateY(20px)';
+        // Interação especial - clique na BIBI
+        bibiContainer.addEventListener('click', () => {
+            const messages = [
+                'Precisa de ajuda? Estou aqui! 😊',
+                'Que bom te ver por aqui! 🌟', 
+                'Vamos fazer login juntos! 💪',
+                'Seu acesso está quase pronto! ⚡',
+                'BigCard + BIBI = Dupla perfeita! 🚀',
+                'Estou aqui para te ajudar sempre! 💙',
+                'Pronta para uma nova aventura? 🎯'
+            ];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            speechBubble.textContent = randomMessage;
+            
+            // Animação especial quando clicada
+            bibiContainer.style.animation = 'bibiExcited 2s ease-in-out';
+            
+            setTimeout(() => {
+                speechBubble.textContent = originalText;
+                bibiContainer.style.animation = 'bibiGlow 4s ease-in-out infinite';
+            }, 3000);
+        });
 
-                    setTimeout(() => {
-                        element.style.transition = 'all 0.6s ease';
-                        element.style.opacity = '1';
-                        element.style.transform = 'translateY(0)';
-                    }, index * 100 + 500);
-                });
-            };
+        // Efeito parallax suave na BIBI conforme o mouse se move
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            const moveX = (mouseX - 0.5) * 20;
+            const moveY = (mouseY - 0.5) * 15;
+            
+            bibiContainer.style.transform = `translateX(${moveX}px) translateY(${moveY}px)`;
+        });
 
-            // Executar animações quando a página carregar
-            window.addEventListener('load', animateElements);
-        </script>
+        // Efeito de brilho quando passa o mouse sobre a BIBI
+        bibiContainer.addEventListener('mouseenter', () => {
+            speechBubble.textContent = 'Oi! Clique em mim! 😄';
+            bibiContainer.style.filter = 'brightness(1.2)';
+        });
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-            crossorigin="anonymous"></script>
+        bibiContainer.addEventListener('mouseleave', () => {
+            setTimeout(() => {
+                speechBubble.textContent = originalText;
+            }, 1000);
+            bibiContainer.style.filter = 'brightness(1)';
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVlz7YYwJrWVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 06/09/2025 às 19:41
+-- Tempo de geração: 09/09/2025 às 02:33
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.0.30
 
@@ -33,20 +33,22 @@ CREATE TABLE `funcionarios` (
   `codFunc` int(10) UNSIGNED NOT NULL DEFAULT 0,
   `nameFunc` varchar(60) NOT NULL DEFAULT '',
   `dataCadastro` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `ativo` varchar(45) NOT NULL DEFAULT 'A'
+  `ativo` varchar(45) NOT NULL DEFAULT 'A',
+  `senha` varchar(6) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `funcionarios`
 --
 
-INSERT INTO `funcionarios` (`idfuncionarios`, `idSetorFunc`, `codFunc`, `nameFunc`, `dataCadastro`, `ativo`) VALUES
-(7, 1, 1415, 'Rafael de Souza Fagundes', '2025-09-06 17:39:22', 'A'),
-(8, 1, 1253, 'Vithor Correa Duarte', '2025-09-06 17:39:22', 'A'),
-(9, 1, 2, 'Cleverson Duarte Rosa', '2025-09-06 17:39:22', 'A'),
-(10, 1, 1353, 'Pedro Esqueci o Resto', '2025-09-06 17:39:22', 'A'),
-(11, 1, 749, 'Renan Ribeiro', '2025-09-06 17:39:22', 'A'),
-(12, 1, 3, 'Patrickão', '2025-09-06 17:39:22', 'A');
+INSERT INTO `funcionarios` (`idfuncionarios`, `idSetorFunc`, `codFunc`, `nameFunc`, `dataCadastro`, `ativo`, `senha`) VALUES
+(7, 1, 1415, 'Rafael de Souza Fagundes', '2025-09-09 00:04:52', 'A', '030322'),
+(8, 1, 1253, 'Vithor Correa Duarte', '2025-09-06 17:39:22', 'A', ''),
+(9, 1, 2, 'Cleverson Duarte Rosa', '2025-09-06 17:39:22', 'A', ''),
+(10, 1, 1353, 'Pedro Augusto', '2025-09-09 00:12:18', 'A', ''),
+(11, 1, 749, 'Renan Ribeiro', '2025-09-06 17:39:22', 'A', ''),
+(12, 1, 982, 'Patrickão', '2025-09-09 00:12:33', 'A', ''),
+(13, 1, 1325, 'Khristiam', '2025-09-09 00:12:18', 'A', '');
 
 -- --------------------------------------------------------
 
@@ -100,7 +102,7 @@ ALTER TABLE `setores`
 -- AUTO_INCREMENT de tabela `funcionarios`
 --
 ALTER TABLE `funcionarios`
-  MODIFY `idfuncionarios` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `idfuncionarios` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de tabela `setores`
