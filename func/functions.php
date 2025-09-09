@@ -1,7 +1,7 @@
 <?php
 function listarGeral($campos, $tabela)
 {
-    $conn = conectar(); 
+    $conn = conectar();
 
     $sqlLista = "SELECT $campos FROM $tabela";
 
@@ -22,9 +22,28 @@ function listarGeral($campos, $tabela)
     }
 }
 
+
+function buscarUsuarioPorCodigo($codigo)
+{
+    $conn = conectar();
+
+    $sql = "SELECT idfuncionarios, codFunc, nameFunc, senha FROM funcionarios WHERE codigo = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $codigo);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $usuario = $result->fetch_assoc();
+
+    $stmt->close();
+    $conn->close();
+
+    return $usuario ?: null; // retorna null se não encontrar
+}
+
 function excluirRegistro($tabela, $campoid, $id)
 {
-    $conn = conectar(); 
+    $conn = conectar();
 
     $queryListar = $conn->prepare("DELETE FROM $tabela WHERE $campoid = ?");
 
@@ -32,7 +51,7 @@ function excluirRegistro($tabela, $campoid, $id)
         return 'Erro ao preparar a consulta: ' . $conn->error;
     }
 
-    $queryListar->bind_param('i', $id); 
+    $queryListar->bind_param('i', $id);
 
     $executou = $queryListar->execute();
     $linhasAfetadas = $queryListar->affected_rows;
@@ -43,7 +62,7 @@ function excluirRegistro($tabela, $campoid, $id)
     if ($executou && $linhasAfetadas > 0) {
         return true;
     } elseif ($executou) {
-        return false; 
+        return false;
     } else {
         return 'Erro ao executar a consulta.';
     }
@@ -51,17 +70,17 @@ function excluirRegistro($tabela, $campoid, $id)
 
 function cadastrarRegistro($tabela, $campos, $value1)
 {
-    $conn = conectar(); 
-    
+    $conn = conectar();
+
     $queryInsert = $conn->prepare("INSERT INTO $tabela ($campos) VALUES (?)");
-    
-    $queryInsert->bind_param("s", $value1); 
+
+    $queryInsert->bind_param("s", $value1);
 
     if ($queryInsert->execute()) {
-        $idGravado = $conn->insert_id; 
-        return $idGravado; 
+        $idGravado = $conn->insert_id;
+        return $idGravado;
     } else {
-        return 'Vazio'; 
+        return 'Vazio';
     }
 }
 
