@@ -2,6 +2,12 @@
 <html lang="pt-BR">
 
 <head>
+    <?php
+    #Incluíndo arquivos de conexão do banco de daods
+    include_once './config/constantes.php';
+    include_once './config/conexao.php';
+    include_once './func/functions.php';
+    ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BigCard - Login</title>
@@ -744,6 +750,21 @@
 </head>
 
 <body>
+    <?php
+
+    $coletaFunc = listarGeral('idfuncionarios, idSetorFunc, codFunc, nameFunc, ativo, senha', 'funcionarios');
+    foreach ($coletaFunc as $itemColeta) {
+        $idFunc = $itemColeta['idfuncionarios'];
+        $idSetorFunc = $itemColeta['idSetorFunc'];
+        $func = $itemColeta['nameFunc'];
+        $codigoFunc = $itemColeta['codFunc'];
+        $ativoFunc = $itemColeta['ativo'];
+        $senhaFunc = $itemColeta['senha'];
+    }
+    ?>
+
+
+
     <div class="floating-shapes">
         <div class="shape"></div>
         <div class="shape"></div>
@@ -762,7 +783,7 @@
                 Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋
             </div>
 
-            <div class="bibi-name">BIBI</div>
+            <div class="bibi-name">BIBI e <?php echo $func; ?></div>
         </div>
 
         <!-- Card de Login -->
@@ -938,3 +959,9 @@
             }, 1000);
             bibiContainer.style.filter = 'brightness(1)';
         });
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </script>
+</body>
+
+</html>
