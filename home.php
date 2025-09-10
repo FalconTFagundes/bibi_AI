@@ -454,7 +454,7 @@ $nomeExibido = primeiroUltimoNome($_SESSION['funcionario']['nameFunc']);
         <div class="messages" id="messages">
             <div class="message ai">
                 <div class="message-avatar">
-                    <img src="./assets/bibi.jpg" alt="Bibi IA">
+                    <img src="./assets/bibi.png" alt="Bibi IA">
                 </div>
                 <div class="message-content">
                     <strong>Olá, <?= htmlspecialchars($nomeExibido) ?>! 👋</strong><br><br>
