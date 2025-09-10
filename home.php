@@ -10,8 +10,18 @@ if (!isset($_SESSION['funcionario'])) {
 }
 
 //Teste de Login
-/* echo "<h1>Bem-vindo, " . $_SESSION['funcionario']['nameFunc'] . "!</h1>"; */ 
+/* echo "<h1>Bem-vindo, " . $_SESSION['funcionario']['nameFunc'] . "!</h1>"; */
 
+/* fuc para pegar primeiro e último nome para a Bibi falar */
+function primeiroUltimoNome($nomeCompleto)
+{
+    $partes = explode(" ", trim($nomeCompleto));
+    $primeiro = $partes[0] ?? '';
+    $ultimo = $partes[count($partes) - 1] ?? '';
+    return $primeiro . ' ' . $ultimo;
+}
+
+$nomeExibido = primeiroUltimoNome($_SESSION['funcionario']['nameFunc']);
 
 ?>
 
@@ -447,11 +457,12 @@ if (!isset($_SESSION['funcionario'])) {
                     <img src="./assets/bibi.jpg" alt="Bibi IA">
                 </div>
                 <div class="message-content">
-                    <strong>Olá! 👋</strong><br><br>
+                    <strong>Olá, <?= htmlspecialchars($nomeExibido) ?>! 👋</strong><br><br>
                     Sou a Bibi, sua assistente virtual da BigCard! Como posso ajudar você hoje?
                 </div>
             </div>
         </div>
+
 
         <div class="typing-indicator" id="typingIndicator">
             <div class="message-avatar">
