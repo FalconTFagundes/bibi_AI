@@ -770,6 +770,16 @@
                         <span class="loading-spinner" id="loadingSpinner"></span>
                         <span id="buttonText">Entrar</span>
                     </button>
+
+                    <?php
+
+                        if(isset($_SESSION['erro_login'])){
+                            echo "<p class='text-danter'>" . $_SESSION['erro_login'] . "</p>";
+                            unset($_SESSION['erro_login']);    
+                        }
+
+                    ?>
+
                 </form>
 
             </div>

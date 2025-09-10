@@ -1,3 +1,21 @@
+<?php
+#Incluíndo arquivos de conexão do banco de daods
+include_once './config/constantes.php';
+include_once './config/conexao.php';
+include_once './func/functions.php';
+
+if (!isset($_SESSION['funcionario'])) {
+    header("Location: index.php");
+    exit;
+}
+
+//Teste de Login
+/* echo "<h1>Bem-vindo, " . $_SESSION['funcionario']['nameFunc'] . "!</h1>"; */ 
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
