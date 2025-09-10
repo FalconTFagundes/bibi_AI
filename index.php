@@ -751,7 +751,7 @@
                         <label class="form-label">Código</label>
                         <div class="input-container">
                             <input type="text" name="codigo" class="form-input" placeholder="Digite seu código"
-                                required>
+                                maxlength="4" required>
                             <i class="fas fa-user input-icon"></i>
                         </div>
                     </div>
