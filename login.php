@@ -1,15 +1,30 @@
 <?php
+session_start();
+
+// Evita warnings/notices no output
+error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING);
+
 include_once './config/constantes.php';
 include_once './config/conexao.php';
 
+// Define que a resposta será JSON
+header('Content-Type: application/json; charset=utf-8');
+
+$response = [
+    'status' => 'error',
+    'message' => 'Ocorreu um erro inesperado.'
+];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $codigo = $_POST['codigo'] ?? '';
     $senha  = $_POST['senha'] ?? '';
 
     if (!empty($codigo) && !empty($senha)) {
+
         $conn = conectar();
 
-        // ativo = 'A' porque no seu banco é VARCHAR
+        // Prepara consulta segura
         $stmt = $conn->prepare("SELECT idfuncionarios, idSetorFunc, codFunc, nameFunc 
                                 FROM funcionarios 
                                 WHERE codFunc = ? AND senha = ? AND ativo = 'A'");
@@ -19,16 +34,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($result && $result->num_rows > 0) {
             $_SESSION['funcionario'] = $result->fetch_assoc();
-            header("Location: home.php");
-            exit;
+            $response = [
+                'status' => 'success',
+                'message' => 'Bem-vindo(a)! Redirecionando para a página inicial...'
+            ];
         } else {
-            $_SESSION['erro_login'] = "⚠️ Código ou senha inválidos, ou usuário inativo.";
-            header("Location: index.php"); // onde está o formulário
-            exit;
+            $response = [
+                'status' => 'error',
+                'message' => '⚠️ Código ou senha inválidos, ou usuário inativo.'
+            ];
         }
+
     } else {
-        $_SESSION['erro_login'] = "⚠️ Preencha todos os campos.";
-        header("Location: index.php");
-        exit;
+        $response = [
+            'status' => 'error',
+            'message' => '⚠️ Preencha todos os campos.'
+        ];
     }
 }
+
+// Retorna JSON e garante que nada mais será impresso
+echo json_encode($response);
+exit;

@@ -564,6 +564,11 @@
             margin-right: 8px;
         }
 
+        .bibi-excited {
+            animation: bibiExcited 1s ease-in-out;
+        }
+
+
         @keyframes spin {
             0% {
                 transform: rotate(0deg);
@@ -698,6 +703,9 @@
 </head>
 
 <body>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <?php
 
     $coletaFunc = listarGeral('idfuncionarios, idSetorFunc, codFunc, nameFunc, ativo, senha', 'funcionarios');
@@ -760,7 +768,7 @@
                         <label class="form-label">Senha</label>
                         <div class="input-container">
                             <input type="password" name="senha" class="form-input" placeholder="Digite sua senha"
-                                maxlength="6" required>
+                                maxlength="6" id="passwordInput" required>
                             <i class="fas fa-lock input-icon"></i>
                             <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
                         </div>
@@ -773,10 +781,10 @@
 
                     <?php
 
-                        if(isset($_SESSION['erro_login'])){
-                            echo "<p class='text-danter'>" . $_SESSION['erro_login'] . "</p>";
-                            unset($_SESSION['erro_login']);    
-                        }
+                    if (isset($_SESSION['erro_login'])) {
+                        echo "<p class='text-danter'>" . $_SESSION['erro_login'] . "</p>";
+                        unset($_SESSION['erro_login']);
+                    }
 
                     ?>
 
@@ -786,142 +794,41 @@
         </div>
     </div>
 
+
+
+    <script src="./js/login.js"></script>
+
+
+    <?php
+    if (isset($_SESSION['erro_login'])) {
+        $mensagem = $_SESSION['erro_login'];
+        echo "
     <script>
-        // Toggle de visibilidade da senha
-        const passwordInput = document.getElementById('passwordInput');
-        const passwordToggle = document.getElementById('passwordToggle');
-
-        passwordToggle.addEventListener('click', () => {
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                passwordToggle.className = 'fas fa-eye-slash password-toggle';
-            } else {
-                passwordInput.type = 'password';
-                passwordToggle.className = 'fas fa-eye password-toggle';
-            }
+        Swal.fire({
+            icon: 'error',
+            title: 'Ops...',
+            text: '{$mensagem}',
+            confirmButtonColor: '#3b82f6'
         });
+    </script>";
+        unset($_SESSION['erro_login']);
+    }
 
-        // Submissão do formulário
-        const loginForm = document.getElementById('loginForm');
-        const loginButton = document.getElementById('loginButton');
-        const loadingSpinner = document.getElementById('loadingSpinner');
-        const buttonText = document.getElementById('buttonText');
-        const bibiContainer = document.querySelector('.bibi-container');
-        const speechBubble = document.querySelector('.bibi-speech-bubble');
-
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            // Animar a BIBI durante o login
-            speechBubble.textContent = 'Verificando suas credenciais... 🔍';
-            bibiContainer.style.transform = 'scale(1.05)';
-
-            // Simular processo de login
-            loginButton.disabled = true;
-            loadingSpinner.style.display = 'block';
-            buttonText.textContent = 'Entrando...';
-
-            // Simular delay de autenticação
-            setTimeout(() => {
-                speechBubble.textContent = 'Login realizado! Bem-vindo ao BigCard! 🎉';
-                bibiContainer.style.animation = 'bibiExcited 2s ease-in-out';
-
-                // Aqui você adicionaria a lógica real de autenticação
-                alert('Login realizado com sucesso!');
-
-                // Reset do botão
-                loginButton.disabled = false;
-                loadingSpinner.style.display = 'none';
-                buttonText.textContent = 'Entrar';
-
-                // Reset da BIBI
-                setTimeout(() => {
-                    speechBubble.textContent = 'Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋';
-                    bibiContainer.style.animation = 'bibiGlow 4s ease-in-out infinite';
-                    bibiContainer.style.transform = 'scale(1)';
-                }, 3000);
-
-                // Redirecionamento para a página principal
-                // window.location.href = 'chat.html';
-            }, 2000);
+    if (isset($_SESSION['sucesso_login'])) {
+        $mensagem = $_SESSION['sucesso_login'];
+        echo "
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Sucesso!',
+            text: '{$mensagem}',
+            confirmButtonColor: '#3b82f6'
         });
+    </script>";
+        unset($_SESSION['sucesso_login']);
+    }
+    ?>
 
-        // Efeitos visuais nos inputs
-        const inputs = document.querySelectorAll('.form-input');
-        const originalText = 'Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋';
-
-        inputs.forEach((input, index) => {
-            input.addEventListener('focus', () => {
-                input.parentElement.style.transform = 'scale(1.02)';
-
-                // BIBI reage ao focus nos inputs
-                if (index === 0) {
-                    speechBubble.textContent = 'Digite seu código de usuário 📝';
-                } else if (index === 1) {
-                    speechBubble.textContent = 'Agora sua senha secreta 🔐';
-                }
-
-                // Anima a BIBI quando input recebe foco
-                bibiContainer.style.animation = 'bibiExcited 1s ease-in-out';
-            });
-
-            input.addEventListener('blur', () => {
-                input.parentElement.style.transform = 'scale(1)';
-
-                // BIBI volta ao texto original após um tempo
-                setTimeout(() => {
-                    speechBubble.textContent = originalText;
-                    bibiContainer.style.animation = 'bibiGlow 4s ease-in-out infinite';
-                }, 2000);
-            });
-        });
-
-        // Animação de entrada dos elementos
-        const animateElements = () => {
-            const card = document.querySelector('.login-card');
-            const elements = card.querySelectorAll('.form-group, .login-button');
-
-            elements.forEach((element, index) => {
-                element.style.opacity = '0';
-                element.style.transform = 'translateY(20px)';
-
-                setTimeout(() => {
-                    element.style.transition = 'all 0.6s ease';
-                    element.style.opacity = '1';
-                    element.style.transform = 'translateY(0)';
-                }, index * 100 + 500);
-            });
-        };
-
-        // Executar animações quando a página carregar
-        window.addEventListener('load', animateElements);
-
-        // Efeito parallax suave na BIBI conforme o mouse se move
-        document.addEventListener('mousemove', (e) => {
-            const mouseX = e.clientX / window.innerWidth;
-            const mouseY = e.clientY / window.innerHeight;
-
-            const moveX = (mouseX - 0.5) * 15;
-            const moveY = (mouseY - 0.5) * 10;
-
-            bibiContainer.style.transform = `translateX(${moveX}px) translateY(${moveY}px)`;
-        });
-
-        // Efeito de brilho quando passa o mouse sobre a BIBI
-        bibiContainer.addEventListener('mouseenter', () => {
-            speechBubble.textContent = 'Olá! Como posso ajudar? 😊';
-            bibiContainer.style.filter = 'brightness(1.1)';
-        });
-
-        bibiContainer.addEventListener('mouseleave', () => {
-            setTimeout(() => {
-                speechBubble.textContent = originalText;
-            }, 1000);
-            bibiContainer.style.filter = 'brightness(1)';
-        });
-
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    </script>
 </body>
 
 </html>
