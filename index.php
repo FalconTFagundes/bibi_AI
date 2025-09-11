@@ -291,6 +291,7 @@
         .bibi-section {
             position: relative;
             align-self: flex-start;
+            margin-left: 12rem;
         }
 
         .bibi-container {
@@ -338,42 +339,39 @@
             }
         }
 
-        .bonequinha-container {
-            position: relative;
-            display: inline-block;
-            /* mantém a imagem e o balão juntos */
-        }
 
-        .bibi-speech {
-            position: absolute;
-            top: 20px;
-            left: 160%;
-            width: max-content;
-            max-width: 180px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            color: var(--text-primary);
-            padding: 16px 20px;
-            border-radius: 16px;
-            font-size: 14px;
-            font-weight: 500;
-            white-space: normal;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            animation: speechFloat 3s ease-in-out infinite;
-        }
 
-        .bibi-speech::after {
-            content: '';
-            position: absolute;
-            top: 25px;
-            left: -8px;
-            width: 0;
-            height: 0;
-            border-top: 8px solid transparent;
-            border-bottom: 8px solid transparent;
-            border-right: 8px solid var(--glass-bg);
-        }
+    
+.bibi-speech {
+    position: absolute;
+    top: 20px;
+    right: 70%;
+    width: max-content;
+    max-width: 180px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    color: var(--text-primary);
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: normal;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    animation: speechFloat 3s ease-in-out infinite;
+}
+
+.bibi-speech::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    right: -8px;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 8px solid var(--glass-bg);
+}
 
 
         @keyframes speechFloat {
@@ -386,16 +384,6 @@
             50% {
                 transform: translateX(-50%) translateY(-5px);
             }
-        }
-
-        .bibi-name {
-            text-align: center;
-            margin-top: 16px;
-            color: var(--secondary-blue);
-            font-weight: 700;
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
         }
 
         /* Card de login moderno */
@@ -617,25 +605,12 @@
                 padding: 32px 24px;
             }
 
-            .bibi-container {
-                width: 160px;
-                height: 220px;
-            }
-
-            .bibi-speech {
-                font-size: 13px;
-                padding: 12px 16px;
-            }
+     
         }
 
         @media (max-width: 480px) {
             .brand-title {
                 font-size: 32px;
-            }
-
-            .bibi-container {
-                width: 140px;
-                height: 200px;
             }
 
             .login-card {
@@ -700,7 +675,6 @@
                         <div class="bibi-avatar">
                             <img src="assets/bibi.png" alt="BIBI - Assistente Virtual">
                         </div>
-                        <div class="bibi-name">BIBI</div>
                     </div>
                 </div>
             </div>
