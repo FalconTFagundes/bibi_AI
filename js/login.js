@@ -1,17 +1,15 @@
-// login.js
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('loginForm');
     const loginButton = document.getElementById('loginButton');
     const loadingSpinner = document.getElementById('loadingSpinner');
     const buttonText = document.getElementById('buttonText');
-    const bibiContainer = document.querySelector('.bibi-container');
-    const speechBubble = document.querySelector('.bibi-speech-bubble');
+    const speechBubble = document.querySelector('.bibi-speech');
     const passwordInput = document.querySelector('input[name="senha"]');
     const passwordToggle = document.getElementById('passwordToggle');
 
-    const originalText = 'Olá! Sou a BIBI, sua assistente virtual. Pronto para entrar? 👋';
+    const originalText = 'Olá! Sou a BIBI 👋 Pronta para ajudar!';
 
-    if (!loginForm) return; // previne erros se o form não existir
+    if (!loginForm) return;
 
     // Toggle visibilidade da senha
     passwordToggle.addEventListener('click', () => {
@@ -24,86 +22,72 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Animação dos inputs
-    const inputs = document.querySelectorAll('.form-input');
-    inputs.forEach((input, index) => {
-        input.addEventListener('focus', () => {
-            if (bibiContainer) bibiContainer.style.transform = 'scale(1.05)';
-            if (speechBubble) {
-                if (index === 0) speechBubble.textContent = 'Digite seu código de usuário 📝';
-                if (index === 1) speechBubble.textContent = 'Agora sua senha secreta 🔐';
-            }
-        });
-
-        input.addEventListener('blur', () => {
-            setTimeout(() => {
-                if (speechBubble) speechBubble.textContent = originalText;
-                if (bibiContainer) bibiContainer.style.transform = 'scale(1)';
-            }, 1000);
-        });
-    });
-
-    // Submissão do formulário via AJAX
+    // Submissão do formulário via AJAX com SweetAlert de carregamento
     loginForm.addEventListener('submit', (e) => {
-        e.preventDefault(); // impede o submit normal
+        e.preventDefault();
 
         if (speechBubble) speechBubble.textContent = 'Verificando suas credenciais... 🔍';
         loginButton.disabled = true;
         loadingSpinner.style.display = 'inline-block';
         buttonText.textContent = 'Entrando...';
 
-        const formData = new FormData(loginForm);
+        Swal.fire({
+            title: 'Processando login...',
+            html: 'Aguarde enquanto verificamos suas informações.',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading(),
+            timer: 600, // duração do carregamento: 600ms
+            timerProgressBar: true
+        });
 
-        fetch('login.php', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
-            loadingSpinner.style.display = 'none';
-            buttonText.textContent = 'Entrar';
-            loginButton.disabled = false;
+        setTimeout(() => {
+            const formData = new FormData(loginForm);
 
-            if (speechBubble) speechBubble.textContent = originalText;
+            fetch('login.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingSpinner.style.display = 'none';
+                buttonText.textContent = 'Entrar';
+                loginButton.disabled = false;
+                if (speechBubble) speechBubble.textContent = originalText;
 
-            if (data.status === 'success') {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Login realizado!',
-                    text: data.message,
-                    confirmButtonColor: '#3b82f6'
-                }).then(() => {
-                    window.location.href = 'home.php';
-                });
-            } else {
+                if (data.status === 'success') {
+                    // SweetAlert de sucesso automático
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Login realizado!',
+                        text: data.message,
+                        showConfirmButton: false,
+                        timer: 1600,
+                        timerProgressBar: true,
+                        didClose: () => {
+                            window.location.href = 'home.php';
+                        }
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Erro!',
+                        text: data.message,
+                        confirmButtonColor: '#3b82f6'
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
                 Swal.fire({
                     icon: 'error',
                     title: 'Erro!',
-                    text: data.message,
+                    text: 'Ocorreu um problema ao tentar logar.',
                     confirmButtonColor: '#3b82f6'
                 });
-            }
-        })
-        .catch(error => {
-            console.error('Erro:', error);
-            Swal.fire({
-                icon: 'error',
-                title: 'Erro!',
-                text: 'Ocorreu um problema ao tentar logar.',
-                confirmButtonColor: '#3b82f6'
+                loadingSpinner.style.display = 'none';
+                buttonText.textContent = 'Entrar';
+                loginButton.disabled = false;
             });
-            loadingSpinner.style.display = 'none';
-            buttonText.textContent = 'Entrar';
-            loginButton.disabled = false;
-        });
-    });
-
-    // Parallax suave da BIBI
-    document.addEventListener('mousemove', (e) => {
-        const mouseX = e.clientX / window.innerWidth;
-        const mouseY = e.clientY / window.innerHeight;
-        const moveX = (mouseX - 0.5) * 15;
-        const moveY = (mouseY - 0.5) * 10;
-        if (bibiContainer) bibiContainer.style.transform = `translateX(${moveX}px) translateY(${moveY}px) scale(1)`;
+        }, 600); // tempo de espera antes da requisição
     });
 });

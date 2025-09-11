@@ -211,7 +211,7 @@
             display: grid;
             grid-template-columns: 1fr 400px;
             gap: 80px;
-            max-width: 1200px;
+            max-width: 900px;
             width: 100%;
             align-items: center;
         }
@@ -301,6 +301,7 @@
         }
 
         .bibi-avatar {
+            margin-top: 10%;
             width: 100%;
             height: 100%;
             border-radius: 24px;
@@ -337,11 +338,18 @@
             }
         }
 
+        .bonequinha-container {
+            position: relative;
+            display: inline-block;
+            /* mantém a imagem e o balão juntos */
+        }
+
         .bibi-speech {
             position: absolute;
-            top: -60px;
-            left: 50%;
-            transform: translateX(-50%);
+            top: 20px;
+            left: 160%;
+            width: max-content;
+            max-width: 180px;
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
             color: var(--text-primary);
@@ -349,7 +357,7 @@
             border-radius: 16px;
             font-size: 14px;
             font-weight: 500;
-            white-space: nowrap;
+            white-space: normal;
             box-shadow: var(--shadow-lg);
             border: 1px solid rgba(59, 130, 246, 0.2);
             animation: speechFloat 3s ease-in-out infinite;
@@ -358,12 +366,15 @@
         .bibi-speech::after {
             content: '';
             position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 8px solid transparent;
-            border-top-color: var(--glass-bg);
+            top: 25px;
+            left: -8px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid var(--glass-bg);
         }
+
 
         @keyframes speechFloat {
 
@@ -676,9 +687,9 @@
             <div class="info-section">
                 <div class="brand-header">
 
-                    <h1 class="brand-title">BigCard</h1>
-                    <p class="brand-subtitle">Sua plataforma inteligente com assistente IA avançada para otimizar seu
-                        trabalho</p>
+                    <h1 class="brand-title">BigCard IA</h1>
+                    <p class="brand-subtitle">O painel inteligente com assistente IA para otimizar seu trabalho</p>
+
                 </div>
 
                 <div class="bibi-section">
@@ -689,7 +700,7 @@
                         <div class="bibi-avatar">
                             <img src="assets/bibi.png" alt="BIBI - Assistente Virtual">
                         </div>
-                        <div class="bibi-name">BIBI AI</div>
+                        <div class="bibi-name">BIBI</div>
                     </div>
                 </div>
             </div>
@@ -700,8 +711,8 @@
                     <img src="./assets/Logo-BigCard.png" alt="BigCard Logo">
                 </div>
                 <div class="login-header">
-                    <h2 class="login-title">Bem-vindo de volta!</h2>
-                    <p class="login-subtitle">Faça login para acessar sua conta</p>
+                    <h2 class="login-title">Bem-vindo!</h2>
+                    <p class="login-subtitle">Faça login para acessar com a sua conta</p>
                 </div>
 
                 <form id="loginForm" action="login.php" method="POST">
@@ -728,74 +739,55 @@
                         <span class="loading-spinner" id="loadingSpinner"></span>
                         <span id="buttonText">Entrar</span>
                     </button>
+                    <?php
+
+                    if (isset($_SESSION['erro_login'])) {
+                        echo "<p class='text-danter'>" . $_SESSION['erro_login'] . "</p>";
+                        unset($_SESSION['erro_login']);
+                    }
+
+                    ?>
+
                 </form>
+
             </div>
         </div>
     </div>
 
+
+
+    <script src="./js/login.js"></script>
+
+
+    <?php
+    if (isset($_SESSION['erro_login'])) {
+        $mensagem = $_SESSION['erro_login'];
+        echo "
     <script>
-        // Toggle da senha
-        document.getElementById('passwordToggle').addEventListener('click', function () {
-            const passwordInput = document.getElementById('passwordInput');
-            const icon = this;
-
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
+        Swal.fire({
+            icon: 'error',
+            title: 'Ops...',
+            text: '{$mensagem}',
+            confirmButtonColor: '#3b82f6'
         });
+    </script>";
+        unset($_SESSION['erro_login']);
+    }
 
-        // Animação do formulário
-        document.getElementById('loginForm').addEventListener('submit', function (e) {
-            const button = document.getElementById('loginButton');
-            const spinner = document.getElementById('loadingSpinner');
-            const buttonText = document.getElementById('buttonText');
-
-            spinner.style.display = 'inline-block';
-            buttonText.textContent = 'Entrando...';
-            button.disabled = true;
+    if (isset($_SESSION['sucesso_login'])) {
+        $mensagem = $_SESSION['sucesso_login'];
+        echo "
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Sucesso!',
+            text: '{$mensagem}',
+            confirmButtonColor: '#3b82f6'
         });
-
-        // Efeito nos inputs
-        const inputs = document.querySelectorAll('.form-input');
-        inputs.forEach(input => {
-            input.addEventListener('focus', function () {
-                const bibiAvatar = document.querySelector('.bibi-avatar');
-                bibiAvatar.style.animation = 'bibiExcited 0.6s ease-in-out';
-
-                setTimeout(() => {
-                    bibiAvatar.style.animation = 'bibiPulse 4s ease-in-out infinite';
-                }, 600);
-            });
-        });
-
-        // Simulação de alertas (remova quando integrar com PHP)
-        // SweetAlert2 exemplos:
-        /*
-        if (window.location.hash === '#error') {
-            Swal.fire({
-                icon: 'error',
-                title: 'Ops...',
-                text: 'Código ou senha incorretos!',
-                confirmButtonColor: '#3b82f6'
-            });
-        }
-
-        if (window.location.hash === '#success') {
-            Swal.fire({
-                icon: 'success',
-                title: 'Sucesso!',
-                text: 'Login realizado com sucesso!',
-                confirmButtonColor: '#3b82f6'
-            });
-        }
-        */
-    </script>
+    </script>";
+        unset($_SESSION['sucesso_login']);
+    }
+    ?>
 </body>
 
 </html>
