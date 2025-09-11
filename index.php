@@ -8,7 +8,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-     <link rel="icon" type="image/x-icon" href="./assets/images.ico">
     <style>
         * {
             margin: 0;
@@ -46,7 +45,7 @@
             position: relative;
         }
 
-        /* Background animado mais moderno */
+        /* Background animado mais visível e moderno */
         .animated-background {
             position: fixed;
             top: 0;
@@ -55,9 +54,24 @@
             height: 100%;
             z-index: -1;
             background: var(--gradient-bg);
+            overflow: hidden;
         }
 
         .animated-background::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(96, 165, 250, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 60% 20%, rgba(30, 58, 138, 0.18) 0%, transparent 50%);
+            animation: backgroundFloat 15s ease-in-out infinite;
+        }
+
+        .animated-background::after {
             content: '';
             position: absolute;
             top: 0;
@@ -65,32 +79,36 @@
             width: 100%;
             height: 100%;
             background:
-                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 60% 20%, rgba(30, 58, 138, 0.12) 0%, transparent 50%);
-            animation: backgroundShift 12s ease-in-out infinite;
+                linear-gradient(45deg, transparent 40%, rgba(59, 130, 246, 0.03) 50%, transparent 60%),
+                linear-gradient(-45deg, transparent 40%, rgba(96, 165, 250, 0.02) 50%, transparent 60%);
+            animation: wavesMove 20s linear infinite;
         }
 
-        @keyframes backgroundShift {
-
-            0%,
-            100% {
+        @keyframes backgroundFloat {
+            0%, 100% {
                 opacity: 0.8;
                 transform: scale(1) rotate(0deg);
             }
-
             33% {
                 opacity: 1;
-                transform: scale(1.05) rotate(1deg);
+                transform: scale(1.1) rotate(2deg);
             }
-
             66% {
                 opacity: 0.9;
-                transform: scale(0.95) rotate(-1deg);
+                transform: scale(0.9) rotate(-2deg);
             }
         }
 
-        /* Partículas flutuantes modernas */
+        @keyframes wavesMove {
+            0% {
+                transform: translateX(-50%) translateY(-50%) rotate(0deg);
+            }
+            100% {
+                transform: translateX(-50%) translateY(-50%) rotate(360deg);
+            }
+        }
+
+        /* Partículas flutuantes mais dinâmicas */
         .floating-particles {
             position: fixed;
             top: 0;
@@ -103,97 +121,130 @@
 
         .particle {
             position: absolute;
-            background: linear-gradient(45deg, rgba(59, 130, 246, 0.3), rgba(96, 165, 250, 0.1));
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.4), rgba(96, 165, 250, 0.2));
             border-radius: 50%;
             filter: blur(1px);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
         }
 
         .particle:nth-child(1) {
-            width: 4px;
-            height: 4px;
-            left: 15%;
-            animation: float1 20s infinite linear;
+            width: 6px;
+            height: 6px;
+            left: 10%;
+            animation: floatVisible1 18s infinite linear;
         }
 
         .particle:nth-child(2) {
-            width: 6px;
-            height: 6px;
-            left: 35%;
-            animation: float2 25s infinite linear;
+            width: 8px;
+            height: 8px;
+            left: 25%;
+            animation: floatVisible2 22s infinite linear;
         }
 
         .particle:nth-child(3) {
-            width: 3px;
-            height: 3px;
-            left: 55%;
-            animation: float3 18s infinite linear;
+            width: 4px;
+            height: 4px;
+            left: 45%;
+            animation: floatVisible3 16s infinite linear;
         }
 
         .particle:nth-child(4) {
-            width: 5px;
-            height: 5px;
-            left: 75%;
-            animation: float1 22s infinite linear;
+            width: 10px;
+            height: 10px;
+            left: 65%;
+            animation: floatVisible1 24s infinite linear;
         }
 
         .particle:nth-child(5) {
-            width: 8px;
-            height: 8px;
-            left: 85%;
-            animation: float2 28s infinite linear;
+            width: 12px;
+            height: 12px;
+            left: 80%;
+            animation: floatVisible2 20s infinite linear;
         }
 
-        @keyframes float1 {
-            0% {
-                transform: translateY(100vh) translateX(0) scale(0);
-            }
-
-            10% {
-                transform: translateY(90vh) translateX(20px) scale(1);
-            }
-
-            90% {
-                transform: translateY(10vh) translateX(-20px) scale(1);
-            }
-
-            100% {
-                transform: translateY(-10vh) translateX(0) scale(0);
-            }
+        .particle:nth-child(6) {
+            width: 5px;
+            height: 5px;
+            left: 15%;
+            animation: floatVisible3 26s infinite linear;
         }
 
-        @keyframes float2 {
+        .particle:nth-child(7) {
+            width: 7px;
+            height: 7px;
+            left: 55%;
+            animation: floatVisible1 19s infinite linear;
+        }
+
+        .particle:nth-child(8) {
+            width: 9px;
+            height: 9px;
+            left: 75%;
+            animation: floatVisible2 23s infinite linear;
+        }
+
+        @keyframes floatVisible1 {
             0% {
                 transform: translateY(100vh) translateX(0) scale(0) rotate(0deg);
+                opacity: 0;
             }
-
             10% {
-                transform: translateY(90vh) translateX(-30px) scale(1) rotate(90deg);
+                transform: translateY(90vh) translateX(30px) scale(1) rotate(45deg);
+                opacity: 1;
             }
-
             90% {
-                transform: translateY(10vh) translateX(30px) scale(1) rotate(270deg);
+                transform: translateY(10vh) translateX(-30px) scale(1) rotate(315deg);
+                opacity: 1;
             }
-
             100% {
                 transform: translateY(-10vh) translateX(0) scale(0) rotate(360deg);
+                opacity: 0;
             }
         }
 
-        @keyframes float3 {
+        @keyframes floatVisible2 {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(90vh) translateX(-40px) scale(1) rotate(90deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) translateX(20px) scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            90% {
+                transform: translateY(10vh) translateX(40px) scale(1) rotate(270deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(0) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatVisible3 {
             0% {
                 transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
             }
-
             15% {
-                transform: translateY(85vh) translateX(40px) scale(1);
+                transform: translateY(85vh) translateX(50px) scale(1);
+                opacity: 1;
             }
-
+            50% {
+                transform: translateY(50vh) translateX(-25px) scale(1.1);
+                opacity: 1;
+            }
             85% {
-                transform: translateY(15vh) translateX(-40px) scale(1);
+                transform: translateY(15vh) translateX(-50px) scale(1);
+                opacity: 1;
             }
-
             100% {
                 transform: translateY(-10vh) translateX(0) scale(0);
+                opacity: 0;
             }
         }
 
@@ -340,40 +391,36 @@
             }
         }
 
+        .bibi-speech {
+            position: absolute;
+            top: 20px;
+            right: 70%;
+            width: max-content;
+            max-width: 180px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            color: var(--text-primary);
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: normal;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            animation: speechFloat 3s ease-in-out infinite;
+        }
 
-
-    
-.bibi-speech {
-    position: absolute;
-    top: 20px;
-    right: 70%;
-    width: max-content;
-    max-width: 180px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    color: var(--text-primary);
-    padding: 16px 20px;
-    border-radius: 16px;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: normal;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid rgba(59, 130, 246, 0.2);
-    animation: speechFloat 3s ease-in-out infinite;
-}
-
-.bibi-speech::after {
-    content: '';
-    position: absolute;
-    top: 25px;
-    right: -8px;
-    width: 0;
-    height: 0;
-    border-top: 8px solid transparent;
-    border-bottom: 8px solid transparent;
-    border-left: 8px solid var(--glass-bg);
-}
-
+        .bibi-speech::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -8px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 8px solid var(--glass-bg);
+        }
 
         @keyframes speechFloat {
 
@@ -606,7 +653,6 @@
                 padding: 32px 24px;
             }
 
-     
         }
 
         @media (max-width: 480px) {
@@ -650,6 +696,9 @@
 
     <!-- Partículas flutuantes -->
     <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
         <div class="particle"></div>
         <div class="particle"></div>
         <div class="particle"></div>
