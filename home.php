@@ -474,7 +474,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="typing-indicator" id="typingIndicator">
             <div class="message-avatar">
-                <img src="./assets/bibi.jpg" alt="Bibi IA">
+                <img src="./assets/bibi.png" alt="Bibi IA">
             </div>
             <div class="typing-dots">
                 <div class="typing-dot"></div>
@@ -508,7 +508,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 const messageDiv = document.createElement('div');
                 messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
 
-                const avatarContent = isUser ? '<i class="fas fa-user"></i>' : '<img src="./assets/bibi.jpg" alt="Bibi IA">';
+                const avatarContent = isUser ? '<i class="fas fa-user"></i>' : '<img src="./assets/bibi.png" alt="Bibi IA">';
 
                 messageDiv.innerHTML = `
             <div class="message-avatar">${avatarContent}</div>
