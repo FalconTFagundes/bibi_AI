@@ -90,4 +90,26 @@ function formatarDataHoraBr($data)
 }
 
 
+
+/* Func de consulta no banco de dados da ia */
+
+function buscarResposta($conn, $pergunta) {
+    $pergunta = strtolower(trim($pergunta));
+
+    $sql = "SELECT resposta FROM respostas WHERE pergunta_chave LIKE ? LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $like = "%$pergunta%";
+    $stmt->bind_param("s", $like);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    if ($row = $result->fetch_assoc()) {
+        return $row['resposta'];
+    } else {
+        return "Desculpe, não encontrei uma resposta para isso.";
+    }
+}
+
+
 ?>

@@ -23,6 +23,14 @@ function primeiroUltimoNome($nomeCompleto)
 
 $nomeExibido = primeiroUltimoNome($_SESSION['funcionario']['nameFunc']);
 
+
+$resposta = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $pergunta = $_POST['pergunta'] ?? '';
+    $resposta = buscarResposta($pdo, $pergunta);
+}
+
+
 ?>
 
 
@@ -457,7 +465,7 @@ $nomeExibido = primeiroUltimoNome($_SESSION['funcionario']['nameFunc']);
                     <img src="./assets/bibi.png" alt="Bibi IA">
                 </div>
                 <div class="message-content">
-                    <strong>Olá, <?= htmlspecialchars($nomeExibido) ?>! 👋</strong><br><br>
+                    <strong>Olá, <?php echo $nomeExibido; ?>! 👋</strong><br><br>
                     Sou a Bibi, sua assistente virtual da BigCard! Como posso ajudar você hoje?
                 </div>
             </div>
@@ -475,121 +483,120 @@ $nomeExibido = primeiroUltimoNome($_SESSION['funcionario']['nameFunc']);
             </div>
         </div>
 
+        <div id="messages" class="messages-container"></div>
+
         <div class="input-container">
             <form class="input-form" id="chatForm">
-                <input type="text" class="message-input" id="messageInput" placeholder="Digite sua mensagem..."
-                    autocomplete="off">
+                <input type="text" class="message-input" id="messageInput" name="pergunta"
+                    placeholder="Digite sua mensagem..." autocomplete="off">
                 <button type="submit" class="send-button" id="sendButton">
                     <i class="fas fa-paper-plane"></i>
                 </button>
             </form>
         </div>
-    </div>
 
-    <script>
-        const messagesContainer = document.getElementById('messages');
-        const messageInput = document.getElementById('messageInput');
-        const chatForm = document.getElementById('chatForm');
-        const sendButton = document.getElementById('sendButton');
-        const typingIndicator = document.getElementById('typingIndicator');
+        <div id="typingIndicator" class="typing-indicator">Bibi IA está digitando...</div>
 
-        function addMessage(content, isUser = false) {
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+        <script>
+            const messagesContainer = document.getElementById('messages');
+            const messageInput = document.getElementById('messageInput');
+            const chatForm = document.getElementById('chatForm');
+            const sendButton = document.getElementById('sendButton');
+            const typingIndicator = document.getElementById('typingIndicator');
 
-            const avatarContent = isUser ? '<i class="fas fa-user"></i>' : '<img src="./assets/bibi.jpg" alt="Bibi IA">';
+            function addMessage(content, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
 
-            messageDiv.innerHTML = `
+                const avatarContent = isUser ? '<i class="fas fa-user"></i>' : '<img src="./assets/bibi.jpg" alt="Bibi IA">';
+
+                messageDiv.innerHTML = `
             <div class="message-avatar">${avatarContent}</div>
             <div class="message-content">${content}</div>
         `;
 
-            messagesContainer.appendChild(messageDiv);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-        }
-
-        function showTyping() {
-            typingIndicator.classList.add('show');
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-        }
-
-        function hideTyping() {
-            typingIndicator.classList.remove('show');
-        }
-
-        async function askAI(message) {
-            showTyping();
-            sendButton.disabled = true;
-            sendButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-
-            try {
-                const response = await fetch('http://localhost:4891/v1/chat/completions', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        model: "gpt4all-j", // nome do modelo carregado no GPT4All
-                        messages: [{ role: "user", content: message }]
-                    })
-                });
-
-                const data = await response.json();
-                const texto = data.choices[0].message.content;
-
-                setTimeout(() => {
-                    addMessage(texto, false);
-                }, 800);
-
-            } catch (error) {
-                setTimeout(() => {
-                    addMessage("⚠️ Ops! Não consegui me conectar ao servidor local da IA.", false);
-                    console.error(error);
-                }, 800);
-            } finally {
-                setTimeout(() => {
-                    hideTyping();
-                    sendButton.disabled = false;
-                    sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
-                    messageInput.focus();
-                }, 800);
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
             }
-        }
 
-        chatForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const message = messageInput.value.trim();
-            if (!message) return;
-
-            addMessage(message, true);
-            messageInput.value = '';
-
-            askAI(message);
-        });
-
-        // Foco no input ao carregar
-        messageInput.focus();
-
-        // Efeito de digitação no placeholder
-        const placeholders = [
-            "Digite sua mensagem...",
-            "Como posso ajudar você?",
-            "Faça uma pergunta...",
-            "Qual sua dúvida?"
-        ];
-        let placeholderIndex = 0;
-
-        setInterval(() => {
-            if (document.activeElement !== messageInput) {
-                placeholderIndex = (placeholderIndex + 1) % placeholders.length;
-                messageInput.placeholder = placeholders[placeholderIndex];
+            function showTyping() {
+                typingIndicator.classList.add('show');
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
             }
-        }, 3000);
-    </script>
 
+            function hideTyping() {
+                typingIndicator.classList.remove('show');
+            }
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
+            async function askAI(message) {
+                showTyping();
+                sendButton.disabled = true;
+                sendButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+                try {
+                    const response = await fetch('process.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ pergunta: message })
+                    });
+
+                    const data = await response.json();
+                    const texto = data.resposta || "⚠️ Nenhum resultado encontrado.";
+
+                    setTimeout(() => {
+                        addMessage(texto, false);
+                    }, 500);
+
+                } catch (error) {
+                    setTimeout(() => {
+                        addMessage("⚠️ Erro ao consultar o banco.", false);
+                        console.error(error);
+                    }, 500);
+                } finally {
+                    setTimeout(() => {
+                        hideTyping();
+                        sendButton.disabled = false;
+                        sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                        messageInput.focus();
+                    }, 500);
+                }
+            }
+
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const message = messageInput.value.trim();
+                if (!message) return;
+
+                addMessage(message, true);
+                messageInput.value = '';
+
+                askAI(message);
+            });
+
+            // Foco no input ao carregar
+            messageInput.focus();
+
+            // Efeito de digitação no placeholder
+            const placeholders = [
+                "Digite sua mensagem...",
+                "Como posso ajudar você?",
+                "Faça uma pergunta...",
+                "Qual sua dúvida?"
+            ];
+            let placeholderIndex = 0;
+
+            setInterval(() => {
+                if (document.activeElement !== messageInput) {
+                    placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+                    messageInput.placeholder = placeholders[placeholderIndex];
+                }
+            }, 3000);
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            crossorigin="anonymous"></script>
+
 
 </body>
 
