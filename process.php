@@ -5,18 +5,30 @@ include_once './config/constantes.php';
 include_once './config/conexao.php';
 include_once './func/functions.php';
 
-// Conectar ao banco
+// Conecta ao banco
 $conn = conectar();
 
-// Pega os dados do fetch
+// Recebe a mensagem do front-end
 $data = json_decode(file_get_contents('php://input'), true);
-$pergunta = trim($data['pergunta'] ?? '');
+$mensagem = trim($data['pergunta'] ?? '');
 
-// Consulta no banco usando a função do functions.php
-$resposta = $pergunta ? buscarResposta($conn, $pergunta) : "Digite algo para eu buscar.";
+if (!$mensagem) {
+    echo json_encode(['resposta' => 'Nenhuma mensagem encontrada.']);
+    $conn->close();
+    exit;
+}
 
-// Fecha a conexão
+
+// 1️⃣Tenta respostas do banco
+$respBanco = buscarResposta($conn, $mensagem);
+
+if ($respBanco) {
+    $resposta = $respBanco;
+} else {
+    // 2️⃣Tenta respostas genéricas
+    $resposta = respostasGenericas($mensagem) ?: "Não encontrei nada sobre isso, mas posso tentar ajudar com outra pergunta.";
+}
+
+// Fecha a conexão e retorna
 $conn->close();
-
-// Retorna em JSON
 echo json_encode(['resposta' => $resposta]);
