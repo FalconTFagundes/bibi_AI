@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 09/09/2025 às 02:33
+-- Tempo de geração: 14/09/2025 às 20:59
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.0.30
 
@@ -53,6 +53,35 @@ INSERT INTO `funcionarios` (`idfuncionarios`, `idSetorFunc`, `codFunc`, `nameFun
 -- --------------------------------------------------------
 
 --
+-- Estrutura para tabela `respostas`
+--
+
+CREATE TABLE `respostas` (
+  `idrespostas` int(10) UNSIGNED NOT NULL,
+  `pergunta_chave` varchar(255) NOT NULL DEFAULT '',
+  `resposta` text NOT NULL DEFAULT '',
+  `criado_em` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `respostas`
+--
+
+INSERT INTO `respostas` (`idrespostas`, `pergunta_chave`, `resposta`, `criado_em`) VALUES
+(1, 'configurar impressora', 'Para configurar uma impressora em rede: Painel de Controle > Dispositivos e Impressoras > Adicionar Impressora > Selecionar \"Impressora de Rede\". Caso não apareça, verifique o compartilhamento no servidor.', '2025-09-14 18:01:07'),
+(2, 'instalar impressora', 'Baixe o driver atualizado no site do fabricante. Após instalar, reinicie o computador e teste a impressão de página padrão.', '2025-09-14 18:01:07'),
+(3, 'configurar outlook', 'No Outlook: Arquivo > Configurações de Conta > Novo. Preencha com seu e-mail corporativo e senha. Use IMAP como protocolo padrão.', '2025-09-14 18:01:07'),
+(4, 'problema com e-mail', 'Verifique se a internet está funcionando. Se sim, feche e reabra o Outlook. Caso o erro persista, abra um chamado no TI.', '2025-09-14 18:01:07'),
+(5, 'esqueci minha senha de rede', 'Agora deu ruim irmão, pergunta o Renanzão que ele tem a senha', '2025-09-14 18:37:36'),
+(6, 'sem acesso à rede', 'Verifique primeiro os cabos de rede ou conexão Wi-Fi. Se persistir, reinicie o computador e tente novamente.', '2025-09-14 18:01:07'),
+(7, 'sistema nao abre', 'Reinicie o computador e tente novamente. Se o erro continuar, capture a mensagem de erro e envie ao suporte.', '2025-09-14 18:01:07'),
+(8, 'erro no sistema', 'Anote o código do erro exibido e abra um chamado no sistema de suporte técnico para análise.', '2025-09-14 18:01:07'),
+(9, 'computador lento', 'Feche programas não utilizados e reinicie o computador. Se persistir, solicite manutenção preventiva ao TI.', '2025-09-14 18:01:07'),
+(10, 'sem acesso à impressora', 'Verifique se a impressora está ligada e conectada. Caso esteja, reinicie o spooler de impressão ou entre em contato com o TI.', '2025-09-14 18:01:07');
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura para tabela `setores`
 --
 
@@ -89,6 +118,12 @@ ALTER TABLE `funcionarios`
   ADD KEY `FK_idsetor` (`idSetorFunc`);
 
 --
+-- Índices de tabela `respostas`
+--
+ALTER TABLE `respostas`
+  ADD PRIMARY KEY (`idrespostas`);
+
+--
 -- Índices de tabela `setores`
 --
 ALTER TABLE `setores`
@@ -103,6 +138,12 @@ ALTER TABLE `setores`
 --
 ALTER TABLE `funcionarios`
   MODIFY `idfuncionarios` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT de tabela `respostas`
+--
+ALTER TABLE `respostas`
+  MODIFY `idrespostas` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de tabela `setores`
