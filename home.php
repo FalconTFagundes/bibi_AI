@@ -574,10 +574,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 askAI(message);
             });
 
-            // Foco no input ao carregar
+        
             messageInput.focus();
 
-            // Efeito de digitação no placeholder
+        
             const placeholders = [
                 "Digite sua mensagem...",
                 "Como posso ajudar você?",

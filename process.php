@@ -8,7 +8,7 @@ include_once './func/functions.php';
 // Conecta ao banco
 $conn = conectar();
 
-// Recebe a mensagem do front-end
+//recebimento
 $data = json_decode(file_get_contents('php://input'), true);
 $mensagem = trim($data['pergunta'] ?? '');
 
@@ -19,16 +19,19 @@ if (!$mensagem) {
 }
 
 
-// 1️⃣Tenta respostas do banco
+    // 1. respostas do banco
 $respBanco = buscarResposta($conn, $mensagem);
 
 if ($respBanco) {
     $resposta = $respBanco;
+
+
 } else {
-    // 2️⃣Tenta respostas genéricas
-    $resposta = respostasGenericas($mensagem) ?: "Não encontrei nada sobre isso, mas posso tentar ajudar com outra pergunta.";
+    // 2.respostas genéricas
+    $resposta = respostasGenericas($mensagem) ?: "Não encontrei nada sobre isso, 
+    mas posso tentar ajudar com outra pergunta.";
 }
 
-// Fecha a conexão e retorna
+//Fecha a conexão e retorna
 $conn->close();
 echo json_encode(['resposta' => $resposta]);
