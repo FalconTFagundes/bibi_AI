@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 14/09/2025 às 20:59
+-- Tempo de geração: 29/09/2025 às 13:48
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.0.30
 
@@ -43,12 +43,12 @@ CREATE TABLE `funcionarios` (
 
 INSERT INTO `funcionarios` (`idfuncionarios`, `idSetorFunc`, `codFunc`, `nameFunc`, `dataCadastro`, `ativo`, `senha`) VALUES
 (7, 1, 1415, 'Rafael de Souza Fagundes', '2025-09-09 00:04:52', 'A', '030322'),
-(8, 1, 1253, 'Vithor Correa Duarte', '2025-09-06 17:39:22', 'A', ''),
-(9, 1, 2, 'Cleverson Duarte Rosa', '2025-09-06 17:39:22', 'A', ''),
-(10, 1, 1353, 'Pedro Augusto', '2025-09-09 00:12:18', 'A', ''),
-(11, 1, 749, 'Renan Ribeiro', '2025-09-06 17:39:22', 'A', ''),
-(12, 1, 982, 'Patrickão', '2025-09-09 00:12:33', 'A', ''),
-(13, 1, 1325, 'Khristiam', '2025-09-09 00:12:18', 'A', '');
+(8, 1, 1253, 'Vithor Correa Duarte', '2025-09-29 11:24:27', 'A', '123456'),
+(9, 1, 2, 'Cleverson Duarte', '2025-09-29 11:24:56', 'A', '111111'),
+(10, 1, 1353, 'Pedro Augusto', '2025-09-29 11:24:27', 'A', '123456'),
+(11, 1, 749, 'Renan Ribeiro', '2025-09-29 11:24:27', 'A', '123456'),
+(12, 1, 982, 'Patrickão', '2025-09-29 11:24:27', 'A', '123456'),
+(13, 1, 1325, 'Khristiam', '2025-09-29 11:24:27', 'A', '123456');
 
 -- --------------------------------------------------------
 
